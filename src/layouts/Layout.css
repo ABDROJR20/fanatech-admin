@@ -1,0 +1,82 @@
+:root {
+  --primary-red: #ff2d2d;
+  --primary-hover: #e62929;
+  --bg-pink: #fcebe8;
+  --sidebar-white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-muted: #8c8c8c;
+  --white: #ffffff;
+  --card-red: #ff4747;
+}
+
+/* Hide global scrollbar */
+html, body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none;
+}
+
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-pink);
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.content-wrapper {
+  margin-left: 280px; /* Sidebar width */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s ease-in-out;
+}
+
+.main-content {
+  padding: 0 2rem 2rem 2rem;
+  flex: 1;
+}
+
+/* Sidebar Overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 90; /* Below sidebar (100) but above content */
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) { /* Increased breakpoint to catch tablets */
+  .content-wrapper {
+    margin-left: 0; /* Removing sidebar space on mobile/tablet */
+    width: 100%; /* Ensure full width */
+  }
+
+  .main-content {
+    padding: 0 1rem 1rem 1rem;
+  }
+
+  .sidebar-overlay {
+    display: block; /* Enable overlay on mobile/tablet */
+  }
+}
+
+@media (max-width: 576px) {
+  .main-content {
+    padding: 0 1rem 1rem 1rem;
+  }
+}

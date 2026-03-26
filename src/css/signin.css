@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-red: #ff2d2d;
+    --bg-pink: #fcebe8;
+    --text-dark: #1a1a1a;
+    --text-muted: #8c8c8c;
+    --input-bg: #ffffff;
+    --button-dark: #1a2233;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+.signin-container {
+    display: flex;
+    min-height: 100vh;
+    /* Airy light theme with soft peach and white gradients */
+    background: 
+        radial-gradient(circle at top right, rgba(227, 20, 20, 0.03) 0%, transparent 40%),
+        linear-gradient(135deg, #ffffff 0%, #fdf2f0 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Updated decorative blobs for light theme */
+.signin-container::before {
+    content: '';
+    position: absolute;
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(circle, rgba(227, 20, 20, 0.02) 0%, transparent 60%);
+    top: -300px;
+    right: -300px;
+    border-radius: 50%;
+    z-index: 0;
+    filter: blur(80px);
+}
+
+.signin-left {
+    flex: 1.1;
+    /* Vibrant, energetic red gradient */
+    background: 
+        radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.2) 0%, transparent 40%),
+        linear-gradient(160deg, #ff4d4d 0%, #e31414 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 10px 0 40px rgba(0,0,0,0.05);
+}
+
+/* Soft glow on left side */
+.signin-left::after {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    filter: blur(50px);
+    border-radius: 50%;
+}
+
+.head {
+    position: relative;
+    z-index: 2;
+    padding: 60px;  
+}
+
+.fanatech {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.admin {
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+}
+
+.bottom {
+    position: relative;
+    z-index: 2;
+    padding: 60px;  
+}
+
+.welcome {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.note {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    max-width: 400px;
+}
+
+.signin-right {
+    flex: 1;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.form-signin {
+    width: 100%;
+    max-width: 400px;
+}
+
+.heading {
+    margin-bottom: 40px;
+}
+
+.signin {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #1a1a1a; /* Dark text for light background */
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.note-signin {
+    font-size: 1rem;
+    color: #666; /* Muted text for light background */
+    font-weight: 400;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: black;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    color: var(--text-dark);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-red);
+    box-shadow: 0 0 0 4px rgba(255, 45, 45, 0.1);
+}
+
+.password-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.forgot-password {
+    font-size: 0.85rem;
+    color: rgb(192, 180, 180);
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    color: var(--primary-red);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #E31414; /* Dark button as in layout */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.submit-btn:hover {
+    background-color: #D14343;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .signin-left {
+        padding: 40px;
+    }
+    .welcome {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .signin-left {
+        display: none; 
+    }
+    .signin-right {
+        background-color: var(--bg-pink);
+    }
+    .signin {
+        font-size: 2.5rem;
+    }
+}

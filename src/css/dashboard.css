@@ -1,0 +1,87 @@
+/* Dashboard Container */
+.dashboard-main-container {
+    background-color: #ff2d2d;
+    border-radius: 24px;
+    padding: 1.5rem;
+    height: auto;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Stats Row */
+.dashboard-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+
+/* Individual Stat Card */
+.stat-card {
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Charts Row */
+.dashboard-charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Chart Cards */
+.chart-card {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Responsive Breakpoint (Tablets and Mobile) */
+@media (max-width: 1024px) {
+    .dashboard-main-container {
+        height: auto; /* Remove fixed height constraint */
+        overflow-y: visible;
+        padding: 1rem; 
+    }
+
+    .dashboard-stats-grid {
+        grid-template-columns: 1fr; /* Stack stats vertically */
+    }
+
+    .dashboard-charts-grid {
+        grid-template-columns: 1fr; /* Stack charts vertically */
+        flex: none; /* Allow it to grow naturally */
+    }
+}
+
+/* Specific Mobile Optimizations */
+@media (max-width: 768px) {
+    .dashboard-main-container {
+        padding: 0.8rem;
+        border-radius: 16px; /* Smaller radius for mobile */
+    }
+    
+    .stat-card, .chart-card {
+        width: 100%; /* Ensure full width */
+        box-sizing: border-box; /* Prevent padding from adding to width */
+    }
+
+    /* Ensure grids are 1 column */
+    .dashboard-stats-grid,
+    .dashboard-charts-grid {
+        grid-template-columns: 100%;
+        display: grid;
+    }
+}
